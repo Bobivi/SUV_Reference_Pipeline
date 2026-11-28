@@ -1,0 +1,276 @@
+{
+ "purpose": "input tables of 06_figures.py with their SHA-256; only the grid tables (grid_*.csv) are part of this repository",
+ "files": {
+  "casewise_revision.csv": {
+   "sha256": "6609c6fd0f5bc0e958a3769676713373d4124191bacf775bc6b76e4bfa2de7d9",
+   "zeilen": 894,
+   "spalten": [
+    "dataset",
+    "case",
+    "region",
+    "mean",
+    "median",
+    "max",
+    "percentile_99_5",
+    "volume_ml",
+    "reference_mean",
+    "reference_max"
+   ]
+  },
+  "grid_aorta_suvmedian.csv": {
+   "sha256": "a9b6c70e6c693803cd007870927823fb0e222f00d167a5d91cec2680b863998d",
+   "zeilen": 10,
+   "spalten": [
+    "Alpha",
+    "MAE_Mean_Mean",
+    "MAE_Mean_SD",
+    "Corr_Mean",
+    "Slope_Mean",
+    "Intercept_Mean",
+    "MAE_Median_Mean",
+    "MAE_Median_SD",
+    "Corr_Median",
+    "Slope_Median",
+    "Intercept_Median",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_aorta_suvmean.csv": {
+   "sha256": "e8eb7b199565f56b6084bca10c4793c1bb0076711acd6a5465cb20c615f759ec",
+   "zeilen": 10,
+   "spalten": [
+    "Alpha",
+    "MAE_Mean_Mean",
+    "MAE_Mean_SD",
+    "Corr_Mean",
+    "Slope_Mean",
+    "Intercept_Mean",
+    "MAE_Median_Mean",
+    "MAE_Median_SD",
+    "Corr_Median",
+    "Slope_Median",
+    "Intercept_Median",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_l3_suvmedian.csv": {
+   "sha256": "e585745165e30093be209c081d0ad1729e4b73f3f9dc28cbd980f7f708d1fd77",
+   "zeilen": 90,
+   "spalten": [
+    "HU_Cutoff",
+    "Alpha",
+    "MAE_Mean_Mean",
+    "MAE_Mean_SD",
+    "Corr_Mean",
+    "Slope_Mean",
+    "Intercept_Mean",
+    "MAE_Median_Mean",
+    "MAE_Median_SD",
+    "Corr_Median",
+    "Slope_Median",
+    "Intercept_Median",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_liver_suvmedian.csv": {
+   "sha256": "fd0084d263c0faf73a59dda200493f6e30003b845251745c2a03809abe57e21e",
+   "zeilen": 10,
+   "spalten": [
+    "Alpha",
+    "MAE_Mean_Mean",
+    "MAE_Mean_SD",
+    "Corr_Mean",
+    "Slope_Mean",
+    "Intercept_Mean",
+    "MAE_Median_Mean",
+    "MAE_Median_SD",
+    "Corr_Median",
+    "Slope_Median",
+    "Intercept_Median",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_aorta_suvmax.csv": {
+   "sha256": "4fc3a27e10013be4d109a5c14e896216975ef7306914b9d63eadcbf35d956b0b",
+   "zeilen": 10,
+   "spalten": [
+    "Alpha",
+    "MAE_Max_Mean",
+    "MAE_Max_SD",
+    "Corr_Max",
+    "Slope_Max",
+    "Intercept_Max",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_l3_suvmax.csv": {
+   "sha256": "98244d76ad91d92d849e87edeace7e548d3fd85c6e21f0da748c345e6f37a5ee",
+   "zeilen": 90,
+   "spalten": [
+    "HU_Cutoff",
+    "Alpha",
+    "MAE_Max_Mean",
+    "MAE_Max_SD",
+    "Corr_Max",
+    "Slope_Max",
+    "Intercept_Max",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "grid_liver_suvmax.csv": {
+   "sha256": "7a4a6c85a08b980e9fb3685f75da27de69235280156009d715ffa62eb22ff21b",
+   "zeilen": 10,
+   "spalten": [
+    "Alpha",
+    "MAE_Max_Mean",
+    "MAE_Max_SD",
+    "Corr_Max",
+    "Slope_Max",
+    "Intercept_Max",
+    "Within tolerance band",
+    "Passes plausibility filter",
+    "Considered for selection",
+    "Selected"
+   ]
+  },
+  "aorta_geometry_per_case.csv": {
+   "sha256": "fcb7ae53a2117cfc40c7ef9cb2005654dbcc56df1ee83c411a7bc451976a9f46",
+   "zeilen": 298,
+   "spalten": [
+    "dataset",
+    "case",
+    "tau",
+    "erosion_steps",
+    "count_voxels",
+    "volume_ml",
+    "mean",
+    "median",
+    "max",
+    "crop_len_mm",
+    "eff_radius_mm",
+    "r2_min_mm",
+    "r3_min_mm",
+    "hot_min_dist_mm",
+    "hot_suv"
+   ]
+  },
+  "hotspot_voxels.csv": {
+   "sha256": "2b22b4d033cd9c494afd1ff7123bb5a67467826789899a32bb19affd8072bda5",
+   "zeilen": 1460,
+   "spalten": [
+    "dataset",
+    "case",
+    "rank",
+    "suv",
+    "hu",
+    "distance_to_vessel_wall_mm",
+    "neighbour_labels",
+    "hottest_outside_suv",
+    "hottest_outside_distance_mm",
+    "hottest_outside_hu",
+    "hottest_outside_label",
+    "nearest_hot_suv",
+    "nearest_hot_distance_mm",
+    "nearest_hot_label",
+    "verdict",
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "hotspot_summary.csv": {
+   "sha256": "0dc94725c29419a8947fab14d1319ece917714e12816b20251827b5f9a8bfdd6",
+   "zeilen": 149,
+   "spalten": [
+    "dataset",
+    "case",
+    "suv_max_published",
+    "suv_max_revision",
+    "voxels_published",
+    "voxels_revision",
+    "voxels_new",
+    "volume_ml_published",
+    "volume_ml_revision",
+    "erosion_steps_published",
+    "erosion_steps_revision",
+    "n_calcification",
+    "n_spill_in_labelled",
+    "n_spill_in_unlabelled",
+    "n_vessel_wall",
+    "n_blood_pool",
+    "verdict_hottest",
+    "hu_hottest",
+    "distance_hottest_mm",
+    "hottest_outside_suv",
+    "hottest_outside_distance_mm",
+    "nearest_hot_suv",
+    "nearest_hot_distance_mm",
+    "voxel_size_mm"
+   ]
+  },
+  "interpolation_per_case.csv": {
+   "sha256": "7fa822f35d1ed452719797705f343a42e56c51285fcd7615c16aa3ab2dd7d714",
+   "zeilen": 894,
+   "spalten": [
+    "dataset",
+    "case",
+    "region",
+    "A_mean",
+    "A_median",
+    "A_max",
+    "A_volume_ml",
+    "A_count_voxels",
+    "B_mean",
+    "B_median",
+    "B_max",
+    "B_volume_ml",
+    "B_count_voxels"
+   ]
+  },
+  "interpolation_kernels_per_case.csv": {
+   "sha256": "711416b98fe6ae294648bd085345f463e82b2dd83f9e2d93d44abd11e485d159",
+   "zeilen": 894,
+   "spalten": [
+    "dataset",
+    "case",
+    "region",
+    "A_linear_max",
+    "A_linear_mean",
+    "A_linear_median",
+    "A_nearest_mean",
+    "A_nearest_median"
+   ]
+  },
+  "suvmax_tau_per_case.csv": {
+   "sha256": "d6aa87ecf5947be77b1f4bc6a2ac4db0c5b1b04b9b576f29ed7448f078c7a839",
+   "zeilen": 5364,
+   "spalten": [
+    "dataset",
+    "case",
+    "organ",
+    "tau",
+    "volume_ml",
+    "suvmax",
+    "reader_suvmax"
+   ]
+  }
+ }
+}

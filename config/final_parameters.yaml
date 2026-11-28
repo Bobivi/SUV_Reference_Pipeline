@@ -1,0 +1,292 @@
+# Final parameter settings of the PET/CT SUV post-processing pipeline.
+#
+# The parameter values of the pipeline, with the conventions that the manuscript
+# leaves open.
+#
+# The three conventions the manuscript leaves open are written down in the
+# section "conventions" and are locked in by the phantom tests in
+# run_tests.py. Where a convention differs from the wording of the manuscript,
+# the difference is named explicitly.
+
+pipeline_version: "1.0.0"
+
+# ---------------------------------------------------------------------------
+# Segmentation
+# ---------------------------------------------------------------------------
+segmentation:
+  tool: TotalSegmentator
+  # Pinned exactly. Not version 2: there the heart chambers move into the
+  # licensed task heartchambers_highres, and the aorta post-processing needs
+  # them. A version change would alter the numbers and the licence situation
+  # at the same time.
+  version: "1.5.6"
+  task: total
+  labels:
+    liver: 5
+    aorta: 7
+    vertebra_L3: 20
+    heart: [44, 45, 46, 47, 48]   # myocardium, atria, ventricles
+    left_atrium: 45
+  label_table: Resources/TotalSegmentator/Label_Region_Table.xlsx
+  # The reproducibility claim holds under this pinned version. Network
+  # inference on a GPU is not bit-reproducible across drivers and library
+  # versions; the frozen masks are therefore the input of stages 2 to 4.
+  frozen_masks_are_the_verification_input: true
+
+# ---------------------------------------------------------------------------
+# Resampling of the PET image onto the segmentation grid
+# ---------------------------------------------------------------------------
+resampling:
+  library: SimpleITK
+  version: "2.5.6"
+  # The kernel that brings the PET image onto the CT (segmentation) grid: bspline3 (cubic B-spline,
+  # sitkBSpline), linear (sitkLinear) or nearest (sitkNearestNeighbor); any other value stops 02_extract.py
+  # before the first case. The numbers of the article were produced with bspline3. It acts where a case has
+  # no frozen resampled PET (PET_SUV_interpolated) and 02_extract.py resamples the PET itself.
+  interpolator: bspline3
+  output_geometry: copied from the segmentation image (size, spacing, origin, direction)
+  output_pixel_type: float32
+  # Metrics are computed in float64 regardless, see conventions.metrics_dtype.
+
+# ---------------------------------------------------------------------------
+# SUV(bw) scaling
+# ---------------------------------------------------------------------------
+suv_scaling:
+  units_supported: [BQML]          # CNTS and GML raise UnsupportedUnitsError
+  decay_reference: START           # DecayCorrection, confirmed in all 149 cases
+  half_life_source: (0018,1075) Radionuclide Half Life
+  dose_source: (0018,1074) Radionuclide Total Dose
+  weight_source: (0010,1030) Patient's Weight
+  injection_time_source: (0018,1078) Radiopharmaceutical Start DateTime
+  injection_time_fallback: SeriesDate + (0018,1072) Radiopharmaceutical Start Time
+  acquisition_time_source: (0008,0021) Series Date + (0008,0031) Series Time
+  rescale_slope_intercept_applied_here: false   # ImageSeriesReader applies them
+  max_plausible_uptake_hours: 6
+  missing_header_values: raise     # no silent defaults for weight, dose, half life
+
+# ---------------------------------------------------------------------------
+# Post-processing
+# ---------------------------------------------------------------------------
+postprocessing:
+  kernel_size: 3                   # 3 x 3 x 3 structuring element, all organs
+
+  liver:
+    tau: 0.10                      # relative erosion target fraction
+    hu_cutoff: null                # no Hounsfield de-masking for the liver
+    largest_component: false       # clean_organ_mask is not called
+    fill_holes: false
+
+  l3:
+    tau: 0.10
+    hu_cutoff: 800                 # Hounsfield units, see conventions.hu_comparison
+    largest_component: false
+    fill_holes: false
+    order: [hu_demasking, relative_erosion]
+
+  aorta:
+    # THE ONE PARAMETER THAT IS A DECISION, NOT A READING. See tau_decision
+    # below. Changing this value changes the cache fingerprint in
+    # 02_extract.py, so a re-run cannot silently reuse the old results.
+    # 0.20 is the output of the selection rule. For an evaluation of the SUVmax
+    # 0.10 is recommended (partial-volume spill-in, see tau_decision). The
+    # added voxels at 0.20 are not explained by calcification: only a few of
+    # the hottest added voxels, in few cases, have a CT value in the range of
+    # calcification (see the hotspot tables in results/figures_input/).
+    tau: 0.20
+    hu_cutoff: null
+    order: [crop_to_heart_height, relative_erosion, ventral_correction]
+    # Component selection belongs to the HEART map, not to the aorta.
+    largest_component_on: heart_map
+    largest_component_on_aorta: false
+    ventral_correction: true       # remove everything ventral of the left atrium
+    ventral_reference: mean y position of TotalSegmentator label 45
+    # The statistics are taken from the mask after the ventral correction, the mask that is also saved.
+
+# The aorta retention fraction is the only value in this file that is a
+# judgement rather than a transcription. It has to be written down as one.
+tau_decision:
+  value: 0.20
+  decided_by: the first author
+  # The rule of section 2.6, run on the search that measures the mask the pipeline measures,
+  # gives 0.20. The value follows the rule; it is not a deviation from it.
+  rule_would_give: 0.20
+  # Every figure in `reason` is for the development cohort (training, 74 cases), except the example case of the
+  # test cohort, and is one of those listed in `measured`; the figures of the grid search stand in the grid tables
+  # in results/figures_input/, those of the added voxels in the hotspot tables there.
+  reason: >
+    The selection rule of section 2.6, run on the search that measures the mask the pipeline measures
+    (74 cases), gives 0.20 (see the grid tables in results/figures_input/): both values pass the
+    tolerance band and the regression filter, and the rule then decides on the block standard
+    deviation. The pipeline follows the rule and uses 0.20. The case-wise measurement agrees in
+    direction on the SUVmedian: the value lies in 13 cases farther from the reading, in 29 nearer, in
+    32 unchanged (p = 0.020), MAE 0.1117 at 0.10 against 0.1053 at 0.20; the SUVmean points the same
+    way. The alternative 0.10 is not a second setting of the pipeline but the result of the sensitivity
+    analysis, which forms the second mask itself: for users who evaluate the SUVmax, 0.10 is
+    recommended, and it can be set in this file. The evidence for that recommendation: on the SUVmax
+    the value lies at 0.20 in 35 cases farther from the reading, in 3 nearer, in 36 unchanged
+    (p = 6.7e-8), MAE 0.4483 at 0.10 against 0.5860 at 0.20 (see tau_vergleich.json). The mechanism is
+    partial-volume spill-in from a hot neighbouring structure at the edge of the aorta: two cases in
+    the development cohort, one in the test cohort; in other cases the mask grows and the SUVmax does not change at all. Calcification does
+    not explain the added voxels (see the hotspot tables in results/figures_input/, which characterise
+    the 20 hottest added voxels of each case). Both values keep the mask close to the segmentation
+    boundary, closer than van den Hoff recommends; this is a limitation.
+  # Every number as text, exactly as it stands in `reason`; the count of
+  # decimals is the count of the recomputation, made from the case-wise table named in table_sha256.
+  measured:
+    cohort: training
+    n_cases: 74
+    table_sha256: f780babf5c96ee387e39f035d5544272a61e2c574a5cc601b132fef2967d6f37
+    jump_threshold: "1.0"
+    # largest_cases: the two cases whose SUVmax rises by 1.0 or more (not named here)
+    largest_cases_share_percent: "36"           # of the SUVmax MAE increase
+    suvmax_sign_test:                           # cases farther from / nearer to the reading at 0.20
+      worse: "35"
+      better: "3"
+      equal: "36"
+      n_discordant: "38"
+      p: "6.7e-8"                               # exact two-sided binomial test over the discordant pairs
+      without_largest_worse: "33"
+      without_largest_better: "3"
+      without_largest_p: "2.3e-7"
+    suvmedian_sign_test:
+      worse: "13"
+      better: "29"
+      equal: "32"
+      n_discordant: "42"
+      p: "0.020"
+      without_largest_worse: "13"
+      without_largest_better: "27"
+      without_largest_p: "0.038"
+    suvmedian_mae:
+      tau_010: "0.1117"
+      tau_020: "0.1053"
+      difference: "-0.0065"
+      bootstrap_95: ["-0.0126", "-0.0002"]
+    suvmedian_mae_without_largest:
+      difference: "-0.0055"
+      bootstrap_95: ["-0.0115", "0.0007"]
+    suvmax_mae:
+      tau_010: "0.4483"
+      tau_020: "0.5860"
+      difference: "0.1376"
+    suvmax_mae_without_largest:
+      tau_010: "0.4362"
+      tau_020: "0.5265"
+      difference: "0.0903"
+      bootstrap_95: ["0.0533", "0.1310"]
+    suvmax_correlation:
+      tau_010: "0.786"
+      tau_020: "0.669"
+      without_largest_tau_010: "0.794"
+      without_largest_tau_020: "0.798"
+    example_case:                               # one case of the test cohort
+      cohort: test
+  # The figures of `measured` that `reason` does not quote, as routes into `measured` (dots between the keys,
+  # a number for the position in a list). Every other figure must stand in the text; every figure, quoted or
+  # not, must equal the recomputation. The list is written down, not derived from the text: a changed figure
+  # must not drop out of the check unnoticed.
+  not_quoted_in_reason:
+    - jump_threshold
+    - suvmax_sign_test.n_discordant
+    - suvmax_sign_test.without_largest_worse
+    - suvmax_sign_test.without_largest_p
+    - suvmedian_sign_test.n_discordant
+    - suvmedian_sign_test.without_largest_better
+    - suvmedian_sign_test.without_largest_p
+    - suvmedian_mae.difference
+    - suvmedian_mae.bootstrap_95.0
+    - suvmedian_mae.bootstrap_95.1
+    - suvmedian_mae_without_largest.difference
+    - suvmedian_mae_without_largest.bootstrap_95.0
+    - suvmedian_mae_without_largest.bootstrap_95.1
+    - suvmax_mae.difference
+    - suvmax_mae_without_largest.tau_010
+    - suvmax_mae_without_largest.tau_020
+    - suvmax_mae_without_largest.difference
+    - suvmax_mae_without_largest.bootstrap_95.0
+    - suvmax_mae_without_largest.bootstrap_95.1
+    - suvmax_correlation.tau_010
+    - suvmax_correlation.tau_020
+    - suvmax_correlation.without_largest_tau_010
+    - suvmax_correlation.without_largest_tau_020
+  # What has to be declared, in two separate statements: (1) the pipeline uses 0.20, as the rule gives
+  # it (methods); (2) for users who evaluate the SUVmax, 0.10 is recommended, set in this file, with the
+  # evidence in the supplement (discussion, supplement -- not the justification of the method). At both
+  # values the mask keeps closer to the segmentation boundary than van den Hoff recommends. The
+  # comparison of 0.10 and 0.20 lives only in the sensitivity analysis; the pipeline
+  # has one production path and no second mode for it.
+  must_be_declared_in_manuscript: true
+
+# ---------------------------------------------------------------------------
+# The conventions the manuscript does not state
+# ---------------------------------------------------------------------------
+conventions:
+
+  hu_comparison:
+    rule: "keep voxel if CT < hu_cutoff"
+    consequence: "a voxel at exactly 800 HU is REMOVED"
+    code: "mask & (ct < hu_cutoff)"
+    locked_by: run_tests.py::test_phantom_V_hu_demasking
+    phantom_V: "5832 voxels kept; the non-strict reading (CT <= 800) would keep 8000"
+    manuscript_note: >
+      Section 2.5 of the manuscript says "at or above a Hounsfield Unit (HU)
+      threshold". The code removes >= 800: CT values of 800 HU and above are
+      removed.
+
+  tau_reference_volume:
+    rule: "V0 is the mask AFTER Hounsfield de-masking"
+    locked_by: run_tests.py::test_phantom_V_tau_reference
+    phantom_V: "1000 voxels after 4 erosion steps; V0 = raw mask would give 1728 after 3"
+    manuscript_note: >
+      Section 2.5 speaks of "the initial binary mask M0 with volume V0"
+      without saying whether de-masking has already happened. It has.
+
+  operation_order_l3:
+    rule: "Hounsfield de-masking first, then relative erosion"
+    locked_by: run_tests.py::test_phantom_V_focus_order
+    phantom_V_focus: "728 voxels; the reverse order gives 1664"
+
+  erosion_stop_rule:
+    rule: "one-step look-ahead; a step is accepted while V_next / V0 >= tau"
+    consequence: "a ratio exactly on the threshold is accepted"
+    locked_by: run_tests.py::test_erosion_threshold_is_inclusive
+    example: "cube n=20, tau=0.125: 1000 voxels; with > instead of >= it would be 1728"
+
+  erosion_border_value:
+    rule: "scipy.ndimage.binary_erosion default, border_value=0"
+    consequence: "a mask touching the image edge is eroded from the edge as well"
+    locked_by: run_tests.py::test_erosion_border_value
+
+  heart_crop_slices:
+    rule: "cropped[:, :, :min_z] = 0 and cropped[:, :, max_z:] = 0"
+    consequence: >
+      asymmetric -- the lowest heart slice is included, the highest is
+      excluded.
+    locked_by: run_tests.py::test_heart_crop_slice_convention
+
+  metrics_dtype:
+    rule: "all metrics are computed in float64"
+    reason: "float32 accumulates ~1e-6 relative error over 8000 voxels"
+
+  median: "numpy.median, linearly interpolated for an even voxel count"
+  std: "numpy.std, population standard deviation, ddof = 0"   # the SD of the PET values inside one mask (stage 2)
+  # The reported SDs over patients (stage 4) are a different quantity: ddof = 1 throughout
+  # (src/aggregation.py, SPREAD_DDOF). Lin's CCC keeps its 1/n definition.
+  spread_over_patients: 1
+  empty_mask: "NaN for every metric, count_voxels = 0; no silent 0.0"
+
+# ---------------------------------------------------------------------------
+# Determinism
+# ---------------------------------------------------------------------------
+determinism:
+  seed: 20260902
+  python_hash_seed: 0
+  num_threads: 1
+  file_listings_sorted: true
+
+# ---------------------------------------------------------------------------
+# Verification tolerances
+# ---------------------------------------------------------------------------
+tolerances:
+  stage1_suv_factor_relative: 1.0e-12
+  phantom_relative: 1.0e-5

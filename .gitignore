@@ -1,0 +1,33 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# IDE and tool settings
+.idea/
+.vscode/
+
+# Everything a local run writes (the default output folders of the scripts)
+output/
+figures_output/
+
+# Imaging data and model weights: never commit
+*.nii
+*.nii.gz
+*.dcm
+*.model
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Data of the study: never commit
+data/reference_measurements.csv
+data/case_specific.yaml
+results/stage2/
+results/figures_input/casewise_*.csv
+results/figures_input/*_per_case.csv
+results/figures_input/hotspot_*.csv
+published_state/golden_reference_table.csv
+published_state/reference_values_published_vs_corrected.csv

@@ -1,0 +1,7 @@
+# Text files whose bytes are pinned by a SHA-256 must not have their line endings converted on checkout, on any
+# platform (Git for Windows converts by default): the frozen reader measurements (data/reference_measurements.sha256
+# and 03_join_ground_truth.py) and the input tables of 06_figures.py (results/figures_input/manifest.json). The Excel
+# files of the grid search are pinned as well; they are binary, and that is written down rather than left to detection.
+data/reference_measurements.csv -text
+results/figures_input/*.csv -text
+*.xlsx binary

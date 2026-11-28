@@ -1,0 +1,264 @@
+{
+ "datasets": {
+  "training": {
+   "n_cases": 74,
+   "metrics": {
+    "SUVmax": {
+     "all": {
+      "n": 74,
+      "mae_low": 0.44834542416237494,
+      "mae_high": 0.5859539765925021,
+      "mae_difference": 0.1376085524301272,
+      "corr_low": 0.7862781277114285,
+      "corr_high": 0.6693465580510104,
+      "bootstrap_low": 0.07131403157034437,
+      "bootstrap_high": 0.22965253705269578,
+      "worse": 35,
+      "better": 3,
+      "equal": 36,
+      "n_discordant": 38,
+      "p_two_sided": 6.677873898297548e-08,
+      "favours": "tau_010"
+     },
+     "without_jump_ge_1": {
+      "n": 72,
+      "mae_low": 0.4362024774816301,
+      "mae_high": 0.5265210200018353,
+      "mae_difference": 0.09031854252020521,
+      "corr_low": 0.793665792369579,
+      "corr_high": 0.7980724910357493,
+      "bootstrap_low": 0.05325560548901559,
+      "bootstrap_high": 0.1310216819577747,
+      "worse": 33,
+      "better": 3,
+      "equal": 36,
+      "n_discordant": 36,
+      "p_two_sided": 2.2721360437572002e-07,
+      "favours": "tau_010"
+     }
+    },
+    "SUVmedian": {
+     "all": {
+      "n": 74,
+      "mae_low": 0.11174308258133965,
+      "mae_high": 0.10528328061103823,
+      "mae_difference": -0.006459801970301424,
+      "corr_low": 0.9150073721878921,
+      "corr_high": 0.9171972229577819,
+      "bootstrap_low": -0.012643914908976135,
+      "bootstrap_high": -0.00020911311942178017,
+      "worse": 13,
+      "better": 29,
+      "equal": 32,
+      "n_discordant": 42,
+      "p_two_sided": 0.019520472782460274,
+      "favours": "tau_020"
+     },
+     "without_jump_ge_1": {
+      "n": 72,
+      "mae_low": 0.11264779273006649,
+      "mae_high": 0.10711476951837541,
+      "mae_difference": -0.005533023211691079,
+      "corr_low": 0.9147053058924154,
+      "corr_high": 0.9161120451310855,
+      "bootstrap_low": -0.011492090606027112,
+      "bootstrap_high": 0.0006532249806655799,
+      "worse": 13,
+      "better": 27,
+      "equal": 32,
+      "n_discordant": 40,
+      "p_two_sided": 0.03847730828420026,
+      "favours": "tau_020"
+     }
+    }
+   },
+   "mae_increase_suvmax": 0.13760855243012712,
+   "share_of_largest_cases": 0.36139506390715737,
+   "n_largest_cases": 2
+  },
+  "test": {
+   "n_cases": 75,
+   "metrics": {
+    "SUVmax": {
+     "all": {
+      "n": 75,
+      "mae_low": 0.5312349403381347,
+      "mae_high": 0.6910706393559775,
+      "mae_difference": 0.15983569901784278,
+      "corr_low": 0.44912065794637174,
+      "corr_high": 0.26291212728512087,
+      "bootstrap_low": 0.036664096624056494,
+      "bootstrap_high": 0.3602223763720194,
+      "worse": 19,
+      "better": 0,
+      "equal": 56,
+      "n_discordant": 19,
+      "p_two_sided": 3.814697265625e-06,
+      "favours": "tau_010"
+     },
+     "without_jump_ge_1": {
+      "n": 73,
+      "mae_low": 0.44529092488223554,
+      "mae_high": 0.49464934629936735,
+      "mae_difference": 0.049358421417131815,
+      "corr_low": 0.7399164538397893,
+      "corr_high": 0.7362881077031722,
+      "bootstrap_low": 0.02516510787238813,
+      "bootstrap_high": 0.07762202711954509,
+      "worse": 17,
+      "better": 0,
+      "equal": 56,
+      "n_discordant": 17,
+      "p_two_sided": 1.52587890625e-05,
+      "favours": "tau_010"
+     }
+    },
+    "SUVmedian": {
+     "all": {
+      "n": 75,
+      "mae_low": 0.12348669856389365,
+      "mae_high": 0.12181123094558718,
+      "mae_difference": -0.0016754676183064615,
+      "corr_low": 0.8655247118973923,
+      "corr_high": 0.8656304723722972,
+      "bootstrap_low": -0.006844150800704965,
+      "bootstrap_high": 0.0035448525627454082,
+      "worse": 11,
+      "better": 20,
+      "equal": 44,
+      "n_discordant": 31,
+      "p_two_sided": 0.14961278438568115,
+      "favours": "tau_020"
+     },
+     "without_jump_ge_1": {
+      "n": 73,
+      "mae_low": 0.12086454858518629,
+      "mae_high": 0.11859516859054567,
+      "mae_difference": -0.002269379994640622,
+      "corr_low": 0.8753469657833112,
+      "corr_high": 0.8757418556425275,
+      "bootstrap_low": -0.007468109459093188,
+      "bootstrap_high": 0.00289752691086023,
+      "worse": 10,
+      "better": 19,
+      "equal": 44,
+      "n_discordant": 29,
+      "p_two_sided": 0.13604594767093658,
+      "favours": "tau_020"
+     }
+    }
+   },
+   "mae_increase_suvmax": 0.15983569901784264,
+   "share_of_largest_cases": 0.6994276176022146,
+   "n_largest_cases": 2
+  }
+ },
+ "development": {
+  "cohort": "training",
+  "n_cases": 74,
+  "table_sha256": "f780babf5c96ee387e39f035d5544272a61e2c574a5cc601b132fef2967d6f37",
+  "jump_threshold": 1.0,
+  "n_largest_cases": 2,
+  "largest_cases_share_percent": 36.13950639071574,
+  "suvmedian_mae": {
+   "tau_010": 0.11174308258133965,
+   "tau_020": 0.10528328061103823,
+   "difference": -0.006459801970301424,
+   "bootstrap_95": [
+    -0.012643914908976135,
+    -0.00020911311942178017
+   ]
+  },
+  "suvmedian_mae_without_largest": {
+   "difference": -0.005533023211691079,
+   "bootstrap_95": [
+    -0.011492090606027112,
+    0.0006532249806655799
+   ]
+  },
+  "suvmax_sign_test": {
+   "worse": 35,
+   "better": 3,
+   "equal": 36,
+   "n_discordant": 38,
+   "p": 6.677873898297548e-08,
+   "without_largest_worse": 33,
+   "without_largest_better": 3,
+   "without_largest_p": 2.2721360437572002e-07
+  },
+  "suvmedian_sign_test": {
+   "worse": 13,
+   "better": 29,
+   "equal": 32,
+   "n_discordant": 42,
+   "p": 0.019520472782460274,
+   "without_largest_worse": 13,
+   "without_largest_better": 27,
+   "without_largest_p": 0.03847730828420026
+  },
+  "suvmax_mae": {
+   "tau_010": 0.44834542416237494,
+   "tau_020": 0.5859539765925021,
+   "difference": 0.1376085524301272
+  },
+  "suvmax_mae_without_largest": {
+   "tau_010": 0.4362024774816301,
+   "tau_020": 0.5265210200018353,
+   "difference": 0.09031854252020521,
+   "bootstrap_95": [
+    0.05325560548901559,
+    0.1310216819577747
+   ]
+  },
+  "suvmax_correlation": {
+   "tau_010": 0.7862781277114285,
+   "tau_020": 0.6693465580510104,
+   "without_largest_tau_010": 0.793665792369579,
+   "without_largest_tau_020": 0.7980724910357493
+  },
+  "example_case": {
+   "cohort": "test"
+  }
+ },
+ "erzeugt": "2026-09-20 09:32:57",
+ "seed": 20260902,
+ "n_bootstrap": 10000,
+ "nachrechnung_agreement_abweichung": 5.551115123125783e-16,
+ "equal_tolerance": 1e-12,
+ "vorzeichentest_erwartung": [
+  {
+   "dataset": "training",
+   "metric": "SUVmax",
+   "expected": [
+    35,
+    3,
+    36,
+    6.7e-08
+   ],
+   "found": [
+    35,
+    3,
+    36,
+    6.677873898297548e-08
+   ],
+   "confirmed": true
+  },
+  {
+   "dataset": "training",
+   "metric": "SUVmedian",
+   "expected": [
+    13,
+    29,
+    32,
+    0.02
+   ],
+   "found": [
+    13,
+    29,
+    32,
+    0.019520472782460274
+   ],
+   "confirmed": true
+  }
+ ]
+}

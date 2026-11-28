@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the accompanying article."
+title: "SUV_Reference_Pipeline"
+authors:
+  - family-names: "Boehner"
+    given-names: "Steven"
+license: Apache-2.0
+repository-code: "https://github.com/Bobivi/SUV_Reference_Pipeline"
+# Copyright 2022-2026 Universitätsklinikum Regensburg
+# (CFF 1.2.0 has no field for it; the line is a comment and keeps the file valid.)

@@ -1,0 +1,15 @@
+# Curated, not a pip freeze. Only what the released code imports.
+numpy>=1.24,<3
+pydicom>=2.4,<4
+SimpleITK==2.5.6
+nibabel>=5.0,<6
+scipy>=1.11,<2
+pandas>=2.0,<4
+matplotlib>=3.7,<4
+PyYAML>=6.0,<7
+openpyxl>=3.1,<4
+# sklearn.model_selection.KFold makes the five folds of the grid search
+# (src/gridsearch.py). The lower bound is the version of the working environment,
+# 1.5.0; the folds are the same under 1.7.2 (test_grid_search_folds_are_the_frozen_ones).
+# Licence: BSD-3-Clause.
+scikit-learn>=1.5,<2
